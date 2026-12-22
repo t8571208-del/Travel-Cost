@@ -2,100 +2,1095 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070B1E" />
   <title>ค่าเดินทาง</title>
   <style>
-    * { box-sizing: border-box; font-family: sans-serif; }
-    body {
+    :root {
+      --bg-base: #06091A;
+      --surface-glass: rgba(11, 17, 38, 0.82);
+      --surface-field: rgba(5, 9, 24, 0.62);
+      --cyan: #38BDF8;
+      --indigo: #818CF8;
+      --violet: #A855F7;
+      --pink: #F472B6;
+      --emerald: #34D399;
+      --gold: #FDE68A;
+      --danger: #FB7185;
+      --text-main: #F8FAFC;
+      --text-sub: #CBD5E1;
+      --text-muted: #94A3B8;
+      --line-soft: rgba(148, 163, 184, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
       margin: 0;
-      padding: 24px;
-      background-color: #F5F7FA;
-      color: #222;
+      padding: 0;
+      background: var(--bg-base);
     }
-    .card {
-      max-width: 420px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      padding: 24px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(18px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+      font-family: "Noto Sans Thai", "Sarabun", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      overflow-x: hidden;
     }
-    h1 {
+
+    /* พื้นหลัง Aurora + ดวงดาว + กริดเรืองแสง */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(236, 72, 153, 0.14), transparent 48%),
+        linear-gradient(160deg, #050816 0%, #0A1026 48%, #071929 100%);
+    }
+
+    .aurora {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+    }
+
+    .aurora-1 {
+      width: 420px;
+      height: 420px;
+      top: -120px;
+      left: -110px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(99, 102, 241, 0.18) 38%, transparent 70%);
+      animation: driftA 11s ease-in-out infinite alternate;
+    }
+
+    .aurora-2 {
+      width: 460px;
+      height: 460px;
+      bottom: -150px;
+      right: -130px;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.32) 0%, rgba(168, 85, 247, 0.2) 36%, transparent 70%);
+      animation: driftB 13s ease-in-out infinite alternate;
+    }
+
+    .aurora-3 {
+      width: 340px;
+      height: 340px;
+      top: 40%;
+      left: 55%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.22) 0%, transparent 68%);
+      animation: driftC 15s ease-in-out infinite alternate;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), transparent 82%);
+      mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), transparent 82%);
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1.5px 1.5px at 78% 15%, rgba(186, 230, 253, 0.9), transparent),
+        radial-gradient(1.5px 1.5px at 88% 42%, rgba(245, 208, 254, 0.85), transparent),
+        radial-gradient(2px 2px at 26% 68%, rgba(167, 243, 208, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 66% 80%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 8% 88%, rgba(186, 230, 253, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 48% 9%, rgba(255, 255, 255, 0.65), transparent);
+      animation: twinkle 4.5s ease-in-out infinite alternate;
+    }
+
+    /* กรอบไฟวิ่งรอบการ์ดหลัก */
+    .card-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      margin: auto;
+      padding: 1.8px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow:
+        0 28px 65px rgba(2, 6, 23, 0.75),
+        0 0 42px rgba(56, 189, 248, 0.16),
+        0 0 70px rgba(168, 85, 247, 0.12);
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .card-shell::before {
+      content: "";
+      position: absolute;
+      width: 190%;
+      height: 190%;
+      top: -45%;
+      left: -45%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(56, 189, 248, 0.95) 55deg,
+        rgba(168, 85, 247, 0.9) 115deg,
+        transparent 165deg,
+        transparent 190deg,
+        rgba(244, 114, 182, 0.85) 240deg,
+        rgba(52, 211, 153, 0.95) 300deg,
+        transparent 350deg
+      );
+      animation: spinBorder 8s linear infinite;
+      pointer-events: none;
+    }
+
+    .app-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 28.5px;
+      overflow: hidden;
+      background: var(--surface-glass);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(150%);
+    }
+
+    /* ส่วนหัวพร้อมไอคอนลอยและฉากเมือง */
+    .hero {
+      position: relative;
+      padding: 24px 22px 34px;
       text-align: center;
-      color: #1A237E;
-      margin-top: 0;
-      margin-bottom: 24px;
-      font-size: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.34), transparent 62%),
+        linear-gradient(145deg, #1E1B4B 0%, #172554 46%, #0C4A6E 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
     }
+
+    .hero-eyebrow {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(186, 230, 253, 0.28);
+      color: #BAE6FD;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    .icon-stage {
+      position: relative;
+      z-index: 2;
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatBus 3.6s ease-in-out infinite;
+    }
+
+    .icon-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.65), rgba(168, 85, 247, 0.65), rgba(244, 114, 182, 0.55));
+      padding: 1.5px;
+      box-shadow:
+        0 14px 32px rgba(14, 165, 233, 0.38),
+        0 0 28px rgba(168, 85, 247, 0.28);
+    }
+
+    .icon-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 24.5px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 138, 0.78));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #E0F2FE;
+    }
+
+    .icon-inner svg {
+      width: 38px;
+      height: 38px;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.7));
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(28px, 8vw, 35px);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      background: linear-gradient(120deg, #FFFFFF 0%, #BAE6FD 42%, #C4B5FD 72%, #6EE7B7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 10px 28px rgba(56, 189, 248, 0.25);
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 2;
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: rgba(226, 232, 240, 0.88);
+      font-weight: 500;
+    }
+
+    /* ฉากเมืองและเส้นทางแสงด้านล่างหัวการ์ด */
+    .city-scape {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 46px;
+      pointer-events: none;
+      opacity: 0.52;
+    }
+
+    .route-trace {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 2.6s linear infinite;
+    }
+
+    /* พื้นที่ฟอร์มหลัก */
+    .content {
+      padding: 18px 20px 22px;
+      position: relative;
+    }
+
+    /* แถบสูตรสไตล์แผนที่เส้นทาง */
+    .route-formula {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #E0F2FE;
+    }
+
+    .route-node {
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .route-node.end {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #A7F3D0;
+    }
+
+    .route-op {
+      color: #C4B5FD;
+      white-space: nowrap;
+    }
+
+    .route-line {
+      position: relative;
+      flex: 1;
+      height: 2px;
+      min-width: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(125, 211, 252, 0.65) 0 4px,
+        transparent 4px 8px
+      );
+      overflow: hidden;
+    }
+
+    .route-line::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -18px;
+      width: 18px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #38BDF8, #F8FAFC);
+      box-shadow: 0 0 10px #38BDF8;
+      animation: pulseTravel 2.4s linear infinite;
+    }
+
+    /* ช่องกรอกข้อมูลสไตล์ Cockpit Glass */
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
     label {
-      display: block;
-      font-size: 16px;
-      margin-bottom: 6px;
-      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #F1F5F9;
     }
+
+    .mini-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-icon.fare {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(249, 115, 22, 0.22));
+      border: 1px solid rgba(253, 230, 138, 0.35);
+      color: #FDE68A;
+    }
+
+    .mini-icon.days {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #7DD3FC;
+    }
+
+    .mini-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .range-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #94A3B8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.1);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      white-space: nowrap;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-radius: 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .input-wrap:focus-within {
+      transform: translateY(-1px);
+    }
+
     input {
       width: 100%;
-      padding: 12px;
-      font-size: 16px;
-      border: 1px solid #CCC;
-      border-radius: 8px;
+      padding: 14px 72px 14px 16px;
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-family: inherit;
+      color: #FFFFFF;
+      background: var(--surface-field);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      border-radius: 16px;
+      outline: none;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    input::placeholder {
+      font-size: 14px;
+      font-weight: 400;
+      color: #64748B;
+    }
+
+    input:focus {
+      background: rgba(10, 18, 42, 0.88);
+      border-color: var(--cyan);
+      box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.35),
+        0 0 0 3.5px rgba(56, 189, 248, 0.18),
+        0 0 22px rgba(56, 189, 248, 0.22);
+    }
+
+    .unit-badge {
+      position: absolute;
+      right: 9px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #CBD5E1;
+      font-size: 12.5px;
+      font-weight: 700;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .input-wrap:focus-within .unit-badge {
+      background: linear-gradient(135deg, #0284C7, #6366F1);
+      border-color: rgba(186, 230, 253, 0.55);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+
+    /* ปุ่มคำนวณ (ไฟกวาด) และปุ่มล้าง */
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1.52fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
       margin-bottom: 16px;
     }
-    .btn-group {
-      display: flex;
-      gap: 10px;
-      margin-top: 8px;
-      margin-bottom: 20px;
-    }
+
     button {
-      flex: 1;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px;
+      border-radius: 16px;
       border: none;
-      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: inherit;
+      letter-spacing: 0.2px;
       cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
     }
-    #btnCalculate { background-color: #1A237E; color: #FFF; }
-    #btnClear { background-color: #E0E0E0; color: #333; }
+
+    button svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    button:active {
+      transform: scale(0.955);
+    }
+
+    #btnCalculate {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 52%, #EC4899 100%);
+      box-shadow:
+        0 10px 26px rgba(99, 102, 241, 0.45),
+        0 0 24px rgba(14, 165, 233, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    #btnCalculate::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.42) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      animation: sheenSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    #btnCalculate:hover {
+      filter: brightness(1.08);
+      box-shadow:
+        0 14px 32px rgba(99, 102, 241, 0.55),
+        0 0 30px rgba(236, 72, 153, 0.3);
+    }
+
+    #btnClear {
+      color: #E2E8F0;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    #btnClear svg {
+      transition: transform 0.35s ease;
+    }
+
+    #btnClear:hover {
+      background: rgba(51, 65, 85, 0.85);
+      border-color: rgba(148, 163, 184, 0.5);
+    }
+
+    #btnClear:active svg {
+      transform: rotate(-180deg);
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* กล่องแจ้งเตือนเรืองแสงสีชมพูแดง (ซ่อนอัตโนมัติเมื่อว่าง) */
     #tvError {
-      color: #D32F2F;
-      font-size: 14px;
-      min-height: 20px;
-      text-align: center;
-      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(136, 19, 55, 0.48);
+      border: 1.2px solid rgba(251, 113, 133, 0.55);
+      color: #FFE4E6;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.25);
     }
+
+    #tvError::before {
+      content: "!";
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FB7185, #E11D48);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(251, 113, 133, 0.7);
+    }
+
+    #tvError:empty {
+      display: none;
+    }
+
+    #tvError.is-shaking {
+      animation: shakeError 0.42s ease-in-out;
+    }
+
+    /* กล่องผลลัพธ์สไตล์ตั๋วโฮโลแกรม */
+    .result-vault {
+      position: relative;
+      padding: 16px 16px 18px;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 85% 100%, rgba(52, 211, 153, 0.14), transparent 55%),
+        rgba(5, 11, 28, 0.78);
+      border: 1.4px solid rgba(125, 211, 252, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+    }
+
+    .result-vault.has-result {
+      border-color: rgba(52, 211, 153, 0.75);
+      box-shadow:
+        0 0 28px rgba(52, 211, 153, 0.25),
+        0 10px 26px rgba(14, 165, 233, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .result-vault::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        125deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.08) 48%,
+        rgba(56, 189, 248, 0.08) 54%,
+        transparent 72%
+      );
+      transform: translateX(-100%);
+      transition: transform 0.8s ease;
+      pointer-events: none;
+    }
+
+    .result-vault.has-result::after {
+      transform: translateX(100%);
+    }
+
+    /* มุมเทคโนโลยี 4 มุม */
+    .corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(56, 189, 248, 0.55);
+      border-style: solid;
+      pointer-events: none;
+      transition: border-color 0.35s ease;
+    }
+
+    .result-vault.has-result .corner {
+      border-color: rgba(52, 211, 153, 0.9);
+    }
+
+    .corner.tl { top: 8px; left: 8px; border-width: 2px 0 0 2px; border-top-left-radius: 5px; }
+    .corner.tr { top: 8px; right: 8px; border-width: 2px 2px 0 0; border-top-right-radius: 5px; }
+    .corner.bl { bottom: 8px; left: 8px; border-width: 0 0 2px 2px; border-bottom-left-radius: 5px; }
+    .corner.br { bottom: 8px; right: 8px; border-width: 0 2px 2px 0; border-bottom-right-radius: 5px; }
+
+    .ticket-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px 10px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px dashed rgba(148, 163, 184, 0.28);
+    }
+
+    .ticket-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #BAE6FD;
+      letter-spacing: 0.25px;
+    }
+
+    .ticket-status {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #CBD5E1;
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .result-vault.has-result .ticket-status {
+      color: #ECFDF5;
+      background: rgba(16, 185, 129, 0.26);
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.35);
+    }
+
     #tvResult {
-      background-color: #E0F2F1;
-      color: #00695C;
-      font-size: 22px;
-      font-weight: bold;
+      position: relative;
+      z-index: 2;
       text-align: center;
-      padding: 16px;
-      border-radius: 8px;
+      font-size: clamp(19px, 5.4vw, 24px);
+      font-weight: 900;
+      line-height: 1.35;
+      word-break: break-word;
+      color: #94A3B8;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease;
+    }
+
+    .result-vault.has-result #tvResult {
+      background: linear-gradient(120deg, #A7F3D0 0%, #38BDF8 48%, #FDE68A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.4));
+    }
+
+    #tvResult.pop {
+      animation: resultPop 0.45s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    /* ชั้นอนุภาคประกายไฟตอนคำนวณสำเร็จ */
+    #fxLayer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 62%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: sparkBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* แถบตัวอย่างด้านล่าง */
+    .tip-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 15px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--line-soft);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .tip-pill strong {
+      color: #FDE68A;
+      font-weight: 700;
+    }
+
+    /* แอนิเมชันทั้งหมด */
+    @keyframes driftA {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(55px, 45px) scale(1.12); }
+    }
+
+    @keyframes driftB {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-50px, -40px) scale(1.1); }
+    }
+
+    @keyframes driftC {
+      0% { transform: translate(-40px, -30px) scale(0.95); }
+      100% { transform: translate(-110px, 50px) scale(1.15); }
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes spinBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(20px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatBus {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.6; }
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -32; }
+    }
+
+    @keyframes pulseTravel {
+      0% { left: -20px; }
+      100% { left: 110%; }
+    }
+
+    @keyframes sheenSweep {
+      0%, 55% { left: -80%; }
+      100% { left: 145%; }
+    }
+
+    @keyframes rippleAnim {
+      to { transform: scale(3.5); opacity: 0; }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    @keyframes resultPop {
+      0% { transform: scale(0.88); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes sparkBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>ค่าเดินทาง</h1>
-
-    <label for="etFare">ค่าโดยสารต่อเที่ยว (บาท)</label>
-    <input type="text" id="etFare" inputmode="numeric" placeholder="กรอกจำนวนเต็ม 1 - 1,000 (บาท)" />
-
-    <label for="etDays">จำนวนวันไปกลับ (วัน)</label>
-    <input type="text" id="etDays" inputmode="numeric" placeholder="กรอกจำนวนเต็ม 1 - 1,000 (วัน)" />
-
-    <div class="btn-group">
-      <button id="btnCalculate" type="button">คำนวณ</button>
-      <button id="btnClear" type="button">ล้าง</button>
-    </div>
-
-    <div id="tvError"></div>
-    <div id="tvResult">ผลลัพธ์: -</div>
+  <!-- ฉากหลัง Aurora -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+    <div class="bg-grid"></div>
+    <div class="stars"></div>
   </div>
 
+  <!-- กรอบไฟวิ่งรอบการ์ด -->
+  <div class="card-shell">
+    <main class="app-card">
+      <!-- ส่วนหัว -->
+      <header class="hero">
+        <div class="hero-eyebrow">
+          <span class="live-dot"></span>
+          <span>ระบบคำนวณค่าโดยสารไป-กลับ</span>
+        </div>
+
+        <div class="icon-stage">
+          <div class="icon-ring">
+            <div class="icon-inner">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="3" width="16" height="15" rx="3.2" />
+                <path d="M4 10.5h16" />
+                <path d="M8.5 6.5h7" opacity="0.65" />
+                <circle cx="8" cy="14.5" r="0.9" fill="currentColor" />
+                <circle cx="16" cy="14.5" r="0.9" fill="currentColor" />
+                <path d="M6.5 18l-1.5 3M17.5 18l1.5 3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <h1>ค่าเดินทาง</h1>
+        <p>คำนวณงบเดินทางรายวันและรายสัปดาห์ได้ทันใจ</p>
+
+        <!-- ฉากเมืองและเส้นทางแสง -->
+        <svg class="city-scape" viewBox="0 0 430 46" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 46V26h18v20h10V18h24v28h8V29h14v17h16V12h18v34h12V24h26v22h14V20h20v26h18V8h24v38h10V26h16v20h14V16h28v30h12V28h22v18h14V14h24v32h10V24h28v22z" fill="rgba(7, 15, 38, 0.72)" />
+          <path class="route-trace" d="M-6 36 C 90 12, 175 42, 260 22 S 375 30, 438 14" fill="none" stroke="rgba(56, 189, 248, 0.85)" stroke-width="2" />
+        </svg>
+      </header>
+
+      <!-- เนื้อหาหลัก -->
+      <section class="content">
+        <!-- แถบสูตรการคำนวณแบบเส้นทางแสง -->
+        <div class="route-formula" aria-label="สูตร ค่าเที่ยวเดียว คูณ จำนวนวัน คูณ 2">
+          <span class="route-node">เที่ยวเดียว</span>
+          <span class="route-line"></span>
+          <span class="route-op">× วัน × 2</span>
+          <span class="route-line"></span>
+          <span class="route-node end">รวมไป-กลับ</span>
+        </div>
+
+        <!-- ช่องที่ 1 -->
+        <div class="field">
+          <div class="label-row">
+            <label for="etFare">
+              <span class="mini-icon fare" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4V9z" />
+                  <path d="M13 7v10" stroke-dasharray="2 2" />
+                </svg>
+              </span>
+              <span>ค่าโดยสารต่อเที่ยว</span>
+            </label>
+            <span class="range-tag">1 – 1,000</span>
+          </div>
+          <div class="input-wrap">
+            <input type="text" id="etFare" inputmode="numeric" placeholder="เช่น 15" />
+            <span class="unit-badge">บาท</span>
+          </div>
+        </div>
+
+        <!-- ช่องที่ 2 -->
+        <div class="field">
+          <div class="label-row">
+            <label for="etDays">
+              <span class="mini-icon days" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="16" rx="2.5" />
+                  <path d="M16 3v4M8 3v4M3 10h18" />
+                </svg>
+              </span>
+              <span>จำนวนวันไปกลับ</span>
+            </label>
+            <span class="range-tag">1 – 1,000</span>
+          </div>
+          <div class="input-wrap">
+            <input type="text" id="etDays" inputmode="numeric" placeholder="เช่น 5" />
+            <span class="unit-badge">วัน</span>
+          </div>
+        </div>
+
+        <!-- ปุ่มคำนวณ และ ปุ่มล้าง -->
+        <div class="btn-group">
+          <button id="btnCalculate" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="2" width="16" height="20" rx="2.5" />
+              <rect x="8" y="6" width="8" height="4" rx="1" />
+              <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" />
+            </svg>
+            <span>คำนวณ</span>
+          </button>
+
+          <button id="btnClear" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>ล้าง</span>
+          </button>
+        </div>
+
+        <!-- กล่องแจ้งเตือน -->
+        <div id="tvError"></div>
+
+        <!-- ตั๋วโฮโลแกรมแสดงผลลัพธ์ -->
+        <div class="result-vault" id="resultVault">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <div id="fxLayer" aria-hidden="true"></div>
+
+          <div class="ticket-head">
+            <span class="ticket-title">ตั๋วสรุปยอดค่าเดินทางไป-กลับ</span>
+            <span class="ticket-status" id="resultStatus">รอข้อมูล</span>
+          </div>
+
+          <div id="tvResult">ผลลัพธ์: -</div>
+        </div>
+
+        <!-- ตัวอย่างทดสอบ -->
+        <div class="tip-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1L12 3z" />
+          </svg>
+          <span>ตัวอย่าง: 15 บาท × 5 วัน × 2 = <strong>150 บาท</strong></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- เรียกใช้ไฟล์ JavaScript ทั้ง 2 ไฟล์เดิม -->
   <script src="calculator.js"></script>
   <script src="app.js"></script>
+
+  <!-- เอฟเฟกต์เสริมเฉพาะด้านภาพ (ไม่ยุ่งกับการคำนวณ) -->
+  <script>
+    (function () {
+      const vault = document.getElementById("resultVault");
+      const statusPill = document.getElementById("resultStatus");
+      const tvResult = document.getElementById("tvResult");
+      const tvError = document.getElementById("tvError");
+      const fxLayer = document.getElementById("fxLayer");
+
+      function burstSparks() {
+        const colors = ["#34D399", "#38BDF8", "#FDE68A", "#F472B6", "#C4B5FD", "#FFFFFF"];
+        for (let i = 0; i < 16; i++) {
+          const spark = document.createElement("span");
+          spark.className = "spark";
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.25;
+          const dist = 48 + Math.random() * 68;
+          spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+          spark.style.setProperty("--dy", `${Math.sin(angle) * dist - 14}px`);
+          spark.style.background = colors[i % colors.length];
+          spark.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+          fxLayer.appendChild(spark);
+          setTimeout(() => spark.remove(), 900);
+        }
+      }
+
+      if (tvResult && vault && statusPill) {
+        new MutationObserver(() => {
+          const text = tvResult.textContent.trim();
+          const hasValue = text !== "" && text !== "ผลลัพธ์: -";
+          vault.classList.toggle("has-result", hasValue);
+          statusPill.textContent = hasValue ? "คำนวณสำเร็จ" : "รอข้อมูล";
+          if (hasValue) {
+            tvResult.classList.remove("pop");
+            void tvResult.offsetWidth;
+            tvResult.classList.add("pop");
+            burstSparks();
+          }
+        }).observe(tvResult, { childList: true, characterData: true, subtree: true });
+      }
+
+      if (tvError) {
+        new MutationObserver(() => {
+          if (tvError.textContent.trim() !== "") {
+            tvError.classList.remove("is-shaking");
+            void tvError.offsetWidth;
+            tvError.classList.add("is-shaking");
+          }
+        }).observe(tvError, { childList: true, characterData: true, subtree: true });
+      }
+
+      document.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("pointerdown", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const ripple = document.createElement("span");
+          ripple.className = "ripple";
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+          ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+          btn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 600);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
