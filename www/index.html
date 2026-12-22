@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ค่าเดินทาง</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background-color: #F5F7FA;
+      color: #222;
+    }
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      text-align: center;
+      color: #1A237E;
+      margin-top: 0;
+      margin-bottom: 24px;
+      font-size: 28px;
+    }
+    label {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #CCC;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 20px;
+    }
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #btnCalculate { background-color: #1A237E; color: #FFF; }
+    #btnClear { background-color: #E0E0E0; color: #333; }
+    #tvError {
+      color: #D32F2F;
+      font-size: 14px;
+      min-height: 20px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    #tvResult {
+      background-color: #E0F2F1;
+      color: #00695C;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      padding: 16px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>ค่าเดินทาง</h1>
+
+    <label for="etFare">ค่าโดยสารต่อเที่ยว (บาท)</label>
+    <input type="text" id="etFare" inputmode="numeric" placeholder="กรอกจำนวนเต็ม 1 - 1,000 (บาท)" />
+
+    <label for="etDays">จำนวนวันไปกลับ (วัน)</label>
+    <input type="text" id="etDays" inputmode="numeric" placeholder="กรอกจำนวนเต็ม 1 - 1,000 (วัน)" />
+
+    <div class="btn-group">
+      <button id="btnCalculate" type="button">คำนวณ</button>
+      <button id="btnClear" type="button">ล้าง</button>
+    </div>
+
+    <div id="tvError"></div>
+    <div id="tvResult">ผลลัพธ์: -</div>
+  </div>
+
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
